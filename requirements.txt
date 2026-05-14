@@ -1,0 +1,6 @@
+azure-mgmt-redhatopenshift
+azure-identity
+msrestazure
+azure-mgmt-network
+azure-mgmt-resource
+azure-mgmt-compute

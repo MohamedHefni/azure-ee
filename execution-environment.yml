@@ -1,0 +1,19 @@
+version: 3
+
+images:
+  base_image:
+    name: registry.access.redhat.com/ubi9/ubi:9.3
+
+dependencies:
+  ansible_core:
+    package_pip: ansible-core
+  ansible_runner:
+    package_pip: ansible-runner
+  python: requirements.txt
+  galaxy: requirements.yml
+
+additional_build_steps:
+  prepend_base: |
+    RUN dnf install -y python3-pip && \
+        python3 -m pip install --upgrade pip setuptools wheel && \
+        python3 -m pip install --upgrade --ignore-installed requests
